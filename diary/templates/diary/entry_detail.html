@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entry Detail — AI Diary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fc;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    header h1 a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      font-size: 1.8rem;
+    }
+    header h1 span {
+      color: #4a90e2;
+    }
+    nav a {
+      text-decoration: none;
+      color: #4a90e2;
+      margin: 0 10px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #2563eb;
+    }
+    main h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+    .entry-full {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+    .entry-full .meta {
+      color: #999;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .entry-full .text {
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .entry-full .analysis {
+      background: #f8faff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .entry-full .analysis h3 {
+      margin-top: 0;
+      color: #333;
+    }
+    .entry-full pre {
+      background: #f3f6fa;
+      padding: 10px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    .btn {
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .btn:hover {
+      background-color: #2563eb;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #888;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1><a href="{% url 'index' %}">AI Diary — <span>Emotion Tracker</span></a></h1>
+      <nav>
+        <a href="{% url 'index' %}">Home</a> |
+        <a href="{% url 'new_entry' %}">New Entry</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Entry Detail</h2>
+      <div class="entry-full">
+        <div class="meta">{{ entry.created_at }}</div>
+        <div class="text">{{ entry.text|linebreaksbr }}</div>
+
+        <div class="analysis">
+          <h3>Analysis</h3>
+          <p><strong>Dominant Emotion:</strong> {{ entry.dominant_emotion }}</p>
+          <p><strong>Sentiment Score:</strong> {{ entry.sentiment_score|floatformat:2 }}</p>
+          <h4>All Probabilities</h4>
+          <pre>{{ entry.emotion_probs|default:"{}" }}</pre>
+        </div>
+      </div>
+
+      <a href="{% url 'index' %}" class="btn">← Back</a>
+    </main>
+
+    <footer>
+      <p>🌙 Made with ❤️ for NLP Emotion Analysis</p>
+    </footer>
+  </div>
+</body>
+</html>

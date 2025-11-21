@@ -1,0 +1,10 @@
+Django>=4.2
+djangorestframework
+transformers>=4.30
+torch    # if using CPU-only, the user can install appropriate torch wheel for their system
+matplotlib
+django-crispy-forms
+python-dateutil
+scikit-learn
+pandas
+numpy

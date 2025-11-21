@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Diary — Emotion Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== GLOBAL STYLES ========== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fc;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    /* ========== HEADER ========== */
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    header h1 a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      font-size: 1.8rem;
+    }
+    header h1 span {
+      color: #4a90e2;
+    }
+    nav {
+      margin-top: 0.5rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: #4a90e2;
+      margin: 0 10px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #2563eb;
+    }
+    /* ========== MAIN CONTENT ========== */
+    main h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+    /* ========== ENTRIES GRID ========== */
+    .entries {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .entry-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      padding: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .entry-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+    }
+    .entry-card .meta {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 8px;
+    }
+    .entry-card p {
+      margin-bottom: 12px;
+      color: #444;
+    }
+    .entry-card .analysis {
+      font-size: 0.9rem;
+      background: #f3f6fa;
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .entry-card a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #4a90e2;
+      transition: color 0.3s ease;
+    }
+    .entry-card a:hover {
+      color: #2563eb;
+    }
+    /* ========== TREND IMAGE ========== */
+    .trend {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .trend img {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    /* ========== FOOTER ========== */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #888;
+      font-size: 0.9rem;
+    }
+    /* ========== BUTTON ========== */
+    .btn {
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-block;
+      transition: background 0.3s ease;
+    }
+    .btn:hover {
+      background-color: #2563eb;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1><a href="{% url 'index' %}">AI Diary — <span>Emotion Tracker</span></a></h1>
+      <nav>
+        <a href="{% url 'new_entry' %}">New Entry</a> |
+        <a href="{% url 'trend_plot' %}">View Trends</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Recent Entries</h2>
+
+      {% if trend_image %}
+      <div class="trend">
+        <h3>Emotion Trends</h3>
+        <img src="data:image/png;base64,{{ trend_image }}" alt="Trend plot">
+      </div>
+      {% endif %}
+
+      <div class="entries">
+        {% for e in entries %}
+        <div class="entry-card">
+          <div class="meta">{{ e.created_at }}</div>
+          <p>{{ e.text|linebreaksbr|truncatechars:200 }}</p>
+          <div class="analysis">
+            <strong>Emotion:</strong> {{ e.dominant_emotion }} |
+            <strong>Score:</strong> {{ e.sentiment_score|floatformat:2 }}
+          </div>
+          <a href="{% url 'entry_detail' e.pk %}">Read →</a>
+        </div>
+        {% empty %}
+        <p style="text-align:center;">No entries yet. 
+          <a href="{% url 'new_entry' %}" class="btn">Write your first entry</a>.
+        </p>
+        {% endfor %}
+      </div>
+    </main>
+
+    <footer>
+      <p>🌙 Made with ❤️ for NLP Emotion Analysis</p>
+    </footer>
+  </div>
+</body>
+</html>
