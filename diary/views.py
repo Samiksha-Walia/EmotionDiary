@@ -3,7 +3,6 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from .models import Entry
 from .forms import EntryForm
-from .nlp_helper import analyze_text
 
 import matplotlib
 matplotlib.use('Agg')
@@ -21,12 +20,27 @@ def new_entry(request):
         form = EntryForm(request.POST)
         if form.is_valid():
             entry = form.save(commit=False)
-            entry.save()  # save first to create an id and timestamp
-            # analyze
-            res = analyze_text(entry.text)
-            entry.dominant_emotion = res['dominant']
-            entry.emotion_probs = res['probs']
-            entry.sentiment_score = res['sentiment_score']
+            entry.save()  # save first so we get an ID
+
+            # Run advanced NLP pipeline
+            from .nlp_helper import nlp_pipeline
+            res = nlp_pipeline(entry.text)
+
+            # ---- SAVE EMOTION ANALYSIS ----
+            entry.dominant_emotion = res["emotion"]["dominant"]
+            entry.emotion_probs = res["emotion"]["probabilities"]
+            entry.multi_emotions = ", ".join(res["emotion"]["multi_emotions"])
+
+            # ---- SAVE SENTIMENT ANALYSIS ----
+            entry.sentiment_label = res["sentiment"]["sentiment"]
+            entry.sentiment_score = res["sentiment"]["positive"] - res["sentiment"]["negative"]
+
+            # ---- SAVE KEYWORDS ----
+            entry.keywords = ", ".join(res["keywords"])
+
+            entry.embeddings = res["embedding"]
+
+
             entry.save()
             return redirect(reverse('entry_detail', args=[entry.pk]))
     else:
