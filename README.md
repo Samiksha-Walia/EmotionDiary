@@ -1,4 +1,4 @@
-# 📝 AI Diary — Emotion-aware NLP Diary (Django)
+# 📝 AI Diary — Emotion-aware NLP Diary 
 AI Diary is a small Django app that analyzes personal journal entries using NLP and emotion/sentiment models. It provides automated insights, entry classification, and embeddings for downstream tasks (search, clustering, recommendations).
 
 ## 🚀 Features
@@ -17,8 +17,7 @@ AI Diary is a small Django app that analyzes personal journal entries using NLP 
 - spaCy / transformers (embedding utilities)
 - OpenCV (optional, if using webcam-based features)
 
-## 📁 Directory Structure (key files)
-
+## 📁 Directory Structure 
 ```plaintext
 project-root/
 ├── manage.py                 # Django CLI
