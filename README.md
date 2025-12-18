@@ -19,6 +19,7 @@ AI Diary is a small Django app that analyzes personal journal entries using NLP 
 
 ## 📁 Directory Structure (key files)
 
+```plaintext
 project-root/
 ├── manage.py                 # Django CLI
 ├── db.sqlite3                # Development database
@@ -37,6 +38,7 @@ project-root/
 │   ├── confusion_matrix.csv  # Example evaluation output
 │   └── templates/diary/      # HTML templates (index, entry_form, detail)
 └── static/                   # CSS and static assets
+```
 
 ## ⚙️ Setup Instructions
 
