@@ -80,7 +80,7 @@ python manage.py runserver
 - Improve models: experiment with transformer embeddings and fine-tuned classifiers.
 - Add a semantic search UI that uses precomputed embeddings.
 
-👤 Author
+## 👤 Author
 **Samiksha Walia**
 [GitHub](https://github.com/Samiksha-Walia) • [LinkedIn](https://linkedin.com/in/samiksha-walia)
 
